@@ -103,7 +103,9 @@ After a separately authorized deployment, first leave both gates disabled and ve
 
 ## Build and deployment
 
-The image uses Node 22 built-in WebSocket/fetch and TypeScript stripping. It copies the complete source directories needed by the worker’s transitive research-pipeline imports, while excluding unrelated publisher code and production app assets. It does not copy secrets. The Fly config remains one Machine in `ams`, shared CPU 1x, 256 MB, no public service, no autostop, and restart policy `always`. Supabase is the durable store; the worker needs no volume.
+The image uses Node 22 built-in WebSocket/fetch and TypeScript stripping. It copies the complete source directories needed by the worker’s transitive research-pipeline imports, while excluding unrelated publisher code and production app assets. It does not copy secrets. The Fly config remains one Machine in `fra` (Frankfurt), shared CPU 1x, 256 MB, no public service, no autostop, and restart policy `always`. Supabase is the durable store; the worker needs no volume.
+
+Region note: Fly.io is closing its Amsterdam (`ams`) region in early 2027 and moving existing Machines there to Frankfurt (`fra`). `primary_region` is set to `fra` so that new Machines are placed in the surviving region. Changing this value does not move an existing Machine; the move itself is done by Fly.io's scheduled migration or by a separately authorized manual region move. Supabase for this project is also in Frankfurt (`eu-central-1`).
 
 The scheduled GitHub Ankara Monitor remains unchanged during this phase. Retire it only after pending candidate persistence has been validated with real qualifying events and an explicit operational decision.
 
